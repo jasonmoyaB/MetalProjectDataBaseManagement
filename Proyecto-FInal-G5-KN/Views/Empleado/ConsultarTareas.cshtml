@@ -1,0 +1,121 @@
+﻿@model List<Proyecto_FInal_G5_KN.Models.AsignarTareas>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var IdRol = Session["IdRol"].ToString();
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+<div class="auth-wrapper d-flex flex-column align-items-center pt-4" style="background-color: #ffffff;">
+    <div class="container mb-4">
+        <div class="position-relative w-100 rounded-4 overflow-hidden shadow">
+            <img src="https://www.mastermover.com/hs-fs/hubfs/social-suggested-images/MT1500-electric-tug-heavy-plant-machinery-john-deere-brazil.jpg?width=1070&height=575&name=MT1500-electric-tug-heavy-plant-machinery-john-deere-brazil.jpg"
+                 class="img-fluid w-100" alt="Banner"
+                 style="height: 300px; object-fit: cover; object-position: center;">
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0,0,0,0.4);"></div>
+            <div class="position-absolute top-50 start-50 translate-middle text-white text-center">
+                <h2 class="fw-bold display-6" style="text-shadow: 0 0 10px rgba(0,0,0,0.7);">
+                    Gestión de mis tareas
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <div class="row justify-content-between align-items-center mb-4">
+            <div class="col-md-6 text-start">
+                <h4 class="fw-bold text-dark mb-0">
+                    <i class="fas fa-clipboard-list"></i> Listado de  mis tareas asignadas
+                </h4>
+            </div>
+
+            @if (IdRol != "4")
+            {
+                <div class="col-md-6 text-end">
+                    <a href="@Url.Action("AsignarTarea", "Empleado")" class="btn btn-primary btn-lg shadow-sm">
+                        <i class="fas fa-plus me-2"></i> Asignar Tarea
+                    </a>
+                </div>
+            }
+        </div>
+
+        <div class="card border-0 shadow-lg rounded-4">
+            <div class="card-header bg-dark text-white fw-semibold fs-5 text-center">
+                <i class="fas fa-list me-2"></i> Tareas por hacer
+            </div>
+
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table id="TablaDatosTareas" class="table table-hover table-bordered align-middle text-center mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Empleado</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+
+
+                                        <td>@item.nombreUsuario</td>
+
+
+                                        <td>@item.descripcion</td>
+                                        <td>
+                                            @if (item.estado)
+                                            {
+                                                <span class="badge bg-success">Completada</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark">Pendiente</span>
+                                            }
+                                        </td>
+                                        <td>@item.fechaInicio.ToString("g")</td>
+                                        <td>
+                                            <a href="@Url.Action("EditarEstado", "Empleado", new { id = item.idAsignarTarea })" class="btn btn-warning btn-sm me-1">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+
+                                        </td>
+                                    </tr>
+                                }
+                            }
+
+                            @*else
+                                {
+                                    <tr>
+                                        <td colspan="5">
+                                            <div class="alert alert-info mb-0">
+                                                No hay tareas registradas por el momento.
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }*@
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery (necesario para DataTables) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.js"></script>
+
+<!-- Tu archivo JS para inicializar DataTables -->
+<script src="~/Templates/ConsultaTareas.js"></script>

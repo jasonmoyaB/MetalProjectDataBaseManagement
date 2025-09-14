@@ -1,0 +1,110 @@
+﻿@model IEnumerable<Proyecto_FInal_G5_KN.Models.EmpleadoVM>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class=" d-xl-flex mb-4 mt-4 justify-content-center">Lista de Empleados del taller</h2>
+
+<table class="table table-bordered table-hover" style="border-radius: 15px; overflow: hidden; background-color: #fff; color: black;">
+    <thead style="background-color: #59b262; color: white;">
+        <tr>
+            <th style="border-top-left-radius: 15px;">Cedula</th>
+            <th>Nombre completo</th>
+            <th>Puesto</th>
+            <th>Celular</th>
+            <th>Correo Electrónico</th>
+            <th style="border-top-right-radius: 15px;">Salario</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Cedula</td>
+                <td>@item.Nombre</td>
+                <td>@item.Puesto</td>
+                <td>@item.Celular</td>
+                <td>@item.Correo</td>
+                <td>@("₡" + item.Salario?.ToString("N2"))</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+<h4 class="mt-5">Editar Empleado</h4>
+
+@using (Html.BeginForm("BuscarEmpleado", "Empleado", FormMethod.Post))
+{
+    <div class="col-lg-3 mb-3">
+        <label for="cedula">Ingrese la Cédula del Empleado:</label>
+        @Html.TextBox("cedula", null, new { @class = "form-control", placeholder = "Ejemplo: 117520123", required = "required" })
+    </div>
+    <button type="submit" class="btn btn-primary">Buscar</button>
+}
+
+@if (ViewBag.EmpleadoEdit != null)
+{
+    var emp = (Proyecto_FInal_G5_KN.EF.Empleados)ViewBag.EmpleadoEdit;
+
+    <div class="col-lg-25 mt-5">
+        <div class="card shadow-sm">
+            <div class="card-header text-white" style="background-color: #004d3b;">
+                Editar perfil de empleado
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("ActualizarEmpleado", "Empleado", FormMethod.Post))
+                {
+                    <input type="hidden" name="idEmpleado" value="@emp.idEmpleado" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="cedula" class="form-label">Cedula</label>
+                            <input type="text" name="cedula" value="@emp.cedula" class="form-control" placeholder="118330293" required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="nombre" class="form-label">Nombre Completo</label>
+                            <input type="text" name="nombre" value="@emp.nombre" class="form-control" placeholder="Juan Carlos Perez Hurtado" required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="puesto" class="form-label">Puesto</label>
+                            <input type="text" name="puesto" value="@emp.puesto" class="form-control" placeholder="...." required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="celular" class="form-label">Celular</label>
+                            <input type="text" name="celular" value="@emp.celular" class="form-control" placeholder="88885555" required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="correo" class="form-label">Correo Electrónico</label>
+                            <input type="email" name="correo" value="@emp.correo" class="form-control" placeholder="jhurtado@gmail.com" required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="salario" class="form-label">Salario</label>
+                            <input type="number" step="0.01" name="salario" value="@emp.salario" class="form-control" placeholder="350000" required />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Actualizar Empleado</button>
+                }
+            </div>
+        </div>
+    </div>
+}

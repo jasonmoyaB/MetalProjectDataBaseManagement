@@ -1,0 +1,20 @@
+﻿@model Proyecto_FInal_G5_KN.EF.Productos
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Eliminar Producto</h2>
+
+<div class="alert alert-danger">
+    <h4>¿Estás seguro que deseas eliminar el producto <strong>@Model.Nombre</strong>?</h4>
+</div>
+
+@using (Html.BeginForm("EliminarProducto", "Mantenimiento", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.IdProducto)
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a href="@Url.Action("Index", "Mantenimiento")" class="btn btn-secondary">Cancelar</a>
+}

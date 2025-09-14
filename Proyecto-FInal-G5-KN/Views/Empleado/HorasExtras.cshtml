@@ -1,0 +1,83 @@
+﻿
+@{
+    ViewBag.Title = "HorasExtras";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="text-center mb-5 pt-5">
+
+    <div class="container mb-4">
+        <div class="position-relative w-100 rounded-4 overflow-hidden shadow">
+            <img src="https://images.unsplash.com/photo-1503945438517-f65904a52ce6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                 class="img-fluid w-100" alt="Banner"
+                 style="height: 300px; object-fit: cover; object-position: center;">
+
+
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0,0,0,0.4);"></div>
+
+
+            <div class="position-absolute top-50 start-50 translate-middle text-white text-center">
+                <h2 class="fw-bold display-6" style="text-shadow: 0 0 10px rgba(0,0,0,0.7);">
+                   Registro de Horas Extras
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        @using (Html.BeginForm("AgregarExtras", "Empleado", FormMethod.Post, new { @class = "p-4 clip-form", style = "background-color:#212529; border-left: 5px solid #004d39; width: 920px; margin-left: auto; margin-right: auto; border-radius: 15px;" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <h2 class="text-white fw-bold mb-4">Ingreso de Horas Extras</h2>
+
+            @Html.TextBox("Cedula", null, new { @class = "form-control bg-white text-dark border-0 ps-2 mb-3", placeholder = "Número de cédula", id = "Cedula", required = "required" })
+            @Html.TextBox("Horas", null, new { @class = "form-control bg-white text-dark border-0 ps-2 mb-3", placeholder = "Cantidad de horas extras trabajadas", required = "required" })
+            @Html.TextArea("Descripcion", null, new { @class = "form-control bg-white text-dark border-0 ps-2 mb-3", placeholder = "Descripción", required = "required" })
+
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn flex-grow-1 fw-bold" style="background-color:#f6d317; color:#212529;">Enviar</button>
+                <button type="reset" class="btn flex-grow-1 fw-bold border" style="color:#f6d317; border-color:#f6d317;">Limpiar</button>
+            </div>
+        }
+
+        @if (ViewBag.Error != null)
+        {
+            <div style="
+                background-color:#212529;
+                border-left:5px solid #dc3545;
+                border-right:5px solid #dc3545;
+                border-radius:15px;
+                width:920px;
+                margin:15px auto;
+                padding:15px;"
+                 class="text-white fw-bold">
+                @ViewBag.Error
+            </div>
+        }
+        else if (ViewBag.Message != null)
+        {
+            <div style="
+                background-color:#212529;
+                border-left:5px solid #28a745;
+                border-right:5px solid #28a745;
+                border-radius:15px;
+                width:920px;
+                margin:15px auto;
+                padding:15px;"
+                 class="text-white fw-bold">
+                @ViewBag.Message
+            </div>
+        }
+
+    </div>
+
+</section>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <!-- API cedula -->
+    <script src="~/Scripts/APICedula.js"></script>
+}

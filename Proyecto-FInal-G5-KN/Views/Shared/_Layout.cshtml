@@ -1,0 +1,278 @@
+﻿
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" type="image/png" sizes="16x16" href="~/Images/favicon.png">
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link rel="stylesheet" href="~/Templates/sideBar.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!--dataTables CSS (v1.13.6) -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+
+    <!--Botones de exportación -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css">
+
+    <!-- Animación AOS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <title>Taller Picado CR</title>
+</head>
+<body class="sb-nav-fixed">
+    <!--Variable de sesion-->
+    @{
+        var nombre = Session["Nombre"].ToString() ?? String.Empty;
+        var IdRol = Session["IdRol"].ToString();
+
+
+    }
+
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <!-- Navbar Brand-->
+        @if (IdRol == "4")
+        {
+            <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+                <a class="navbar-brand ps-3" href="@Url.Action("PanelEmpleados","Home")">Taller Picado</a>
+                <!-- Sidebar Toggle-->
+                <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
+
+                <ul class="navbar-nav ms-auto me-0 me-md-3 my-2 my-md-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i>@nombre</a>
+
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+
+                            <li><a class="dropdown-item" href="@Url.Action("EditarPerfil","Usuario")">Perfil</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" href="@Url.Action("CerrarSesion", "Usuario")">Cerrar sesión</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        }
+        <a class="navbar-brand ps-3" href="@Url.Action("Main","Home")">Taller Picado</a>
+        <!-- Sidebar Toggle-->
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
+
+        <ul class="navbar-nav ms-auto me-0 me-md-3 my-2 my-md-0">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i>@nombre</a>
+
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+
+                    <li><a class="dropdown-item" href="@Url.Action("EditarPerfil","Usuario")">Perfil</a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><a class="dropdown-item" href="@Url.Action("CerrarSesion", "Usuario")">Cerrar sesión</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Resumen</div>
+                        <hr>
+
+
+                        @if (IdRol == "4")
+                        {
+                            <a class="nav-link" href="@Url.Action("PanelEmpleados","Home")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                                Mis ultimos datos
+                            </a>
+                            //empleado regular
+                            <!-- CONTROL DE EMPLEADOS -->
+                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseEmpleados" aria-expanded="false" aria-controls="collapseEmpleados">
+                                <div class="sb-nav-link-icon"><i class="fas fa-user-friends"></i></div>
+                                Empleados
+                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                            </a>
+                            <div class="collapse" id="collapseEmpleados" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    <a class="nav-link" href="@Url.Action("ConsultarTareaCalendario","Empleado")">Mis tareas</a>
+                                    <a class="nav-link" href="@Url.Action("ConsultarTareas","Empleado")">Actualizar estado de tarea</a>
+                                    @*<a class="nav-link" href="@Url.Action("ListarUsuarios","Home")">Vacaciones</a>*@
+                                </nav>
+                            </div>
+                            <!-- MAQUINARIA -->
+                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseMaquinaria" aria-expanded="false" aria-controls="collapseMaquinaria">
+                                <div class="sb-nav-link-icon"><i class="fas fa-tools"></i></div>
+                                Maquinaria
+                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                            </a>
+                            <div class="collapse" id="collapseMaquinaria" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    <a class="nav-link" href="@Url.Action("RegistrarMantenimientoMaquinaria", "MantenimientoMaquinaria")">Mantenimiento de maquinaria</a>
+                                    <a class="nav-link" href="@Url.Action("AgendaMantenimiento", "MantenimientoMaquinaria")">Calendario de mantenimiento</a>
+                                </nav>
+                            </div>
+                            <a class="nav-link" href="@Url.Action("RegistrarErrores","Errores")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                Errores del Sistema
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="nav-link" href="@Url.Action("main","Home")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                                Panel de Administrador
+                            </a>
+                            //adminsitrador
+                            <div class="sb-sidenav-menu-heading">Mantenimiento</div>
+                            <!-- USUARIOS -->
+                            <a class="nav-link" href="@Url.Action("ConsultarUsuarios","Mantenimiento")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                                Usuarios
+                            </a>
+
+                            <!-- PRODUCTOS -->
+                            <a class="nav-link" href="@Url.Action("Productos","Mantenimiento")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-cubes"></i> </div>
+                                Productos
+                            </a>
+
+                            <!-- FACTURACIÓN -->
+                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFacturas" aria-expanded="false" aria-controls="collapseFacturas">
+                                <div class="sb-nav-link-icon"><i class="fas fa-cube"></i></div>
+                                Facturación
+                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                            </a>
+                            <div class="collapse" id="collapseFacturas" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    <a class="nav-link" href="@Url.Action("RegistroFactura","Factura")">Facturas</a>
+                                    <a class="nav-link" href="@Url.Action("ConsultarClientes","Clientes")">Clientes</a>
+                                </nav>
+                            </div>
+
+                            <!-- COMPRAS GENERAL - ORDENES Y PROVEEDORES -->
+                            <a class="nav-link" href="@Url.Action("ConsultarProveedor","Proveedor")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-box"></i></div>
+                                Proveedores
+                            </a>                           
+
+                            <!-- CONTROL DE EMPLEADOS -->
+                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseEmpleados" aria-expanded="false" aria-controls="collapseEmpleados">
+                                <div class="sb-nav-link-icon"><i class="fas fa-user-friends"></i></div>
+                                Empleados
+                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                            </a>
+                            <div class="collapse" id="collapseEmpleados" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    @*<a class="nav-link" href="@Url.Action("RegistroEmpleados","Empleado")">Registro de Empleados</a>*@
+                                    @*<a class="nav-link" href="@Url.Action("ConsultaEmpleados","Empleado")">Consulta y edición de empleados</a>*@
+                                    <a class="nav-link" href="@Url.Action("ConsultarTareas","Empleado")">Asignar tarea a empleado</a>
+                                    <a class="nav-link" href="@Url.Action("HorasExtras","Empleado")">Registrar Horas extras</a>
+                                    <a class="nav-link" href="@Url.Action("ConsultarHorasExtras","Empleado")">Consultar Horas extras</a>
+                                    @*<a class="nav-link" href="@Url.Action("ListarUsuarios","Home")">Control de asistencia o <br>vacaciones</a>*@
+                                </nav>
+                            </div>
+
+                            <!-- MAQUINARIA -->
+                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseMaquinaria" aria-expanded="false" aria-controls="collapseMaquinaria">
+                                <div class="sb-nav-link-icon"><i class="fas fa-tools"></i></div>
+                                Maquinaria
+                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                            </a>
+                            <div class="collapse" id="collapseMaquinaria" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    <a class="nav-link" href="@Url.Action("ConsultarMaquinaria","Maquinaria")">Registro de maquinaria</a>
+                                    <a class="nav-link" href="@Url.Action("ConsultarMantenimiento","MantenimientoMaquinaria")">Mantenimiento de Maquinas</a>
+                                    <a class="nav-link" href="@Url.Action("AgendaMantenimiento", "MantenimientoMaquinaria")">Calendario de Mantenimientos</a>
+
+                                </nav>
+                            </div>
+                            <a class="nav-link" href="@Url.Action("ConsultarErrores","Errores")">
+                                <div class="sb-nav-link-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                Errores del Sistema
+                            </a>
+                        }
+
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Logueado como:</div>
+                    @nombre
+                </div>
+            </nav>
+
+        </div>
+        <div id="layoutSidenav_content">
+            <main>
+
+
+                <div class="container-fluid px-4">
+
+                    @RenderBody()
+
+                </div>
+            </main>
+
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy;Taller Picado @DateTime.Now.Year </div>
+                        <div>
+                            <a href="#">Privacy Policy</a>
+                            &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div>
+                    </div>
+
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+
+    <!--CSS para FullCalendar -->
+    @Styles.Render("~/Content/fullcalendarcss")
+
+    <!--jQuery (siempre primero) -->
+    @Scripts.Render("~/bundles/jquery")
+
+    <!--Complementos y Bootstrap -->
+    @Scripts.Render("~/bundles/complementos")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    <!--FullCalendar (usa jQuery) -->
+    @Scripts.Render("~/bundles/fullcalendar")
+
+    <!--DataTables CSS (solo versión 1.13.6 con Bootstrap 5) -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css">
+
+    <!--DataTables JS + Botones de exportación -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+    <!--AOS Animations -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <!--Scripts adicionales desde tus vistas -->
+    @RenderSection("scripts", required: false)
+
+
+
+</body>
+
+</html>

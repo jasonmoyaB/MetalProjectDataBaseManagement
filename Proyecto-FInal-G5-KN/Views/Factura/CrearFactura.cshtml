@@ -1,0 +1,212 @@
+﻿@model Proyecto_FInal_G5_KN.Models.FacturaDetalleViewModel
+
+@{
+    ViewBag.Title = "Visualizar factura";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+<div class="auth-wrapper d-flex flex-column align-items-center pt-4" style="background-color: #ffffff;">
+
+
+    <div class="container mb-4">
+        <div class="position-relative w-100 rounded-4 overflow-hidden shadow">
+            <img src="https://media.istockphoto.com/id/2218279720/es/foto/aprobaci%C3%B3n-de-facturas-digitales-y-concepto-de-automatizaci%C3%B3n-financiera-hombre-de-negocios.jpg?s=1024x1024&w=is&k=20&c=azY93dgI2mcW983owMsypuFTkUBSTvcSNT8YsfffTYs="
+                 class="img-fluid w-100" alt="Banner"
+                 style="height: 300px; object-fit: cover; object-position: center;">
+
+
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0,0,0,0.4);"></div>
+
+
+            <div class="position-absolute top-50 start-50 translate-middle text-white text-center">
+                <h2 class="fw-bold display-6" style="text-shadow: 0 0 10px rgba(0,0,0,0.7);">
+                    Gestión de Facturas
+                </h2>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container pb-5">
+
+        <div class="row justify-content-between align-items-center mb-4">
+            <div class="col-md-6">
+                <h4 class="fw-bold text-dark">
+                    <i class="fas fa-clipboard-list"></i> Emitir una nueva factura
+                </h4>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-lg rounded-4">
+            <div class="card-header bg-dark text-white fw-semibold fs-5 text-center">
+                <i class="fas fa-list me-2"></i>Emitir factura
+            </div>
+
+            @using (Html.BeginForm("CrearFactura", "Factura", FormMethod.Post))
+            {
+
+                <div class="container mt-3">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(x => x.Factura.fechaEmision, "Fecha de emisión:", new { @class = "form-label fw-semibold" })
+                            @Html.TextBoxFor(m => m.Factura.fechaEmision, new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(x => x.Factura.total, "Monto total:", new { @class = "form-label fw-semibold" })
+                            <div class="input-group">
+                                <span class="input-group-text">¢</span>
+                                @Html.TextBoxFor(m => m.Factura.total, new { @class = "form-control", @readonly = "readonly", id = "totalCarrito" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(x => x.Factura.nombreCliente, "Cliente Receptor:", new { @class = "form-label fw-semibold" })
+                            @Html.DropDownListFor(m => m.Factura.idCliente,
+                                new SelectList(Model.Clientes, "idCliente", "nombre"),
+                                "Seleccione un cliente",
+                                new { @class = "form-select", required = "required" })
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            @Html.LabelFor(m => m.Factura.idEmpleado, "Creado por:", new { @class = "form-label fw-semibold" })
+                            @Html.DropDownListFor(m => m.Factura.idEmpleado,
+                                new SelectList(Model.Empleados, "idEmpleado", "nombre"),
+                                "Seleccione un empleado",
+                                new { @class = "form-select", required = "required" })
+                        </div>
+                    </div>
+                    <div class="text-md-center mt-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Emitir factura
+                        </button>
+                    </div>
+                </div>
+
+            }
+
+            <div class="text-md-center mt-3">
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalCarrito">
+                    <i class="fas fa-plus"></i> Agregar Detalle
+                </button>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table id="TablaDatosDetalleCarrito" class="table table-hover table-bordered align-middle text-center mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Detalle</th>
+                                <th>Cantidad</th>
+                                <th>Precio Unitario</th>
+                                <th>Subtotal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Detalles)
+                            {
+                                <tr>
+                                    <td>@item.Productos.Nombre</td>
+                                    <td>@item.cantidad</td>
+                                    <td>¢ @item.Productos.Precio</td>
+                                    <td>¢ @(item.Productos.Precio * item.cantidad)</td>
+                                    <td>
+                                        @using (Html.BeginForm("EliminarDetalleCarrito", "Factura", FormMethod.Post, new { @class = "d-inline" }))
+                                        {
+                                            @Html.Hidden("idDetalleCarrito", item.idDetalleCarrito)
+
+                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('¿Seguro que deseas eliminar este detalle?');">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para agregar productos al carrito -->
+<div class="modal fade" id="modalCarrito" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Producto al Carrito</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            @using (Html.BeginForm("AgregarDetalleCarrito", "Factura", FormMethod.Post))
+            {
+                <div class="modal-body">
+                    <div class="mb-3">
+                        @Html.Label("Producto", htmlAttributes: new { @class = "form-label fw-semibold" })
+                        <select id="idProducto" name="idProducto" class="form-select" required>
+                            <option value="">Seleccione...</option>
+                            @foreach (var p in Model.Productos)
+                            {
+                                <option value="@p.IdProducto" data-precio="@p.Precio">@p.Nombre</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.Label("Cantidad", htmlAttributes: new { @class = "form-label fw-semibold" })
+                        @Html.TextBox("cantidad", 1, new { @class = "form-control", type = "number", min = "1", id = "cantidad" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.Label("Precio Unitario", htmlAttributes: new { @class = "form-label fw-semibold" })
+                        @Html.TextBox("precioUnitario", null, new { @class = "form-control", @readonly = "readonly", id = "precioUnitario" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.Label("Subtotal", htmlAttributes: new { @class = "form-label fw-semibold" })
+                        @Html.TextBox("subtotal", null, new { @class = "form-control", @readonly = "readonly", id = "subtotal" })
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Agregar</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.js"></script>
+
+<script src="~/Templates/ConsultaProductos.js"></script>
+
+<script>
+    $(document).ready(function () {
+        function actualizarPrecio() {
+            var precioUnitario = parseFloat($("#idProducto option:selected").data("precio")) || 0;
+            var cantidad = parseInt($("#cantidad").val()) || 0;
+            var subtotal = precioUnitario * cantidad;
+
+            $("#precioUnitario").val(`₡${precioUnitario.toFixed(2)}`);
+            $("#subtotal").val(`₡${subtotal.toFixed(2)}`);
+        }
+
+        // Detecta cambios en producto o cantidad
+        $("#idProducto, #cantidad").on("change keyup", function () {
+            actualizarPrecio();
+        });
+
+        // Inicializa precios al abrir el modal
+        $("#modalCarrito").on("shown.bs.modal", function () {
+            actualizarPrecio();
+        });
+    });
+</script>

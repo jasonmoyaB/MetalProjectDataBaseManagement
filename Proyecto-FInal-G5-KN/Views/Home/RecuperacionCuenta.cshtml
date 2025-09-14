@@ -1,0 +1,64 @@
+﻿@model Proyecto_FInal_G5_KN.Models.Autenticacion
+
+
+@{
+    ViewBag.Title = "Home Page";
+    Layout = "~/Views/Shared/_LayoutExterno.cshtml";
+}
+
+<div class="auth-wrapper d-flex justify-content-center align-items-center min-vh-100"
+     style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('/Images/auth-bg.jpg') center center / cover no-repeat;">
+
+    <div class="auth-box bg-white shadow-lg rounded-4 p-5" style="width: 100%; max-width: 420px;">
+        <div class="text-center mb-4">
+            <img src="~/Images/logo-icon-gnd.jpg" alt="logo" class="img-fluid mb-3"
+                 style="width: 120px; height: auto;" />
+            <h4 class="fw-bold">Recuperación de Contraseña</h4>
+            <p class="text-muted">Ingrese su correo electrónico para continuar</p>
+        </div>
+
+        @using (Html.BeginForm("RecuperacionCuenta", "Home", FormMethod.Post, new { @class = "mt-4" }))
+        {
+            if (ViewBag.Mensaje != null)
+            {
+                <div class="alert alert-success text-center">
+                    @ViewBag.Mensaje
+                </div>
+            }
+            if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger text-center">
+                    @ViewBag.Error
+                </div>
+            }
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Correo electrónico</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    @Html.TextBoxFor(Model => Model.Correo, new
+                    {
+                        @type = "email",
+                        @class = "form-control form-control-lg",
+                        placeholder = "Ingrese su correo electrónico"
+                    })
+
+                </div>
+            </div>
+
+            <div class="d-flex mb-3 justify-content-center">
+                <button type="submit" class="btn btn-success btn-lg">Recuperar Contraseña</button>
+            </div>
+        }
+
+        <div class="text-center mt-3">
+            <p class="mb-2">
+                ¿Tienes una cuenta? Inicia sesión!
+                <a href="@Url.Action("Index","Home")" class="text-success fw-bold text-decoration-none">¡Inicia aquí!</a>
+            </p>
+            <p>
+                ¿No tienes cuenta?
+                <a href="@Url.Action("CrearCuenta","Home")" class="text-success fw-bold text-decoration-none">¡Crear una!</a>
+            </p>
+        </div>
+    </div>
+</div>

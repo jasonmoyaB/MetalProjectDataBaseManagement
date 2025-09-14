@@ -1,0 +1,1225 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="taller_picadoModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012.Azure" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AsignarTarea">
+          <Key>
+            <PropertyRef Name="idAsignarTarea" />
+          </Key>
+          <Property Name="idAsignarTarea" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="descripcion" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="estado" Type="bit" />
+          <Property Name="fechaInicio" Type="datetime" Nullable="false" />
+          <Property Name="IdUsuario" Type="bigint" />
+        </EntityType>
+        <EntityType Name="Clientes">
+          <Key>
+            <PropertyRef Name="idCliente" />
+          </Key>
+          <Property Name="idCliente" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="100" />
+          <Property Name="cedula" Type="varchar" MaxLength="20" />
+          <Property Name="celular" Type="varchar" MaxLength="15" />
+          <Property Name="correo" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="DetalleCarrito">
+          <Key>
+            <PropertyRef Name="idDetalleCarrito" />
+          </Key>
+          <Property Name="idDetalleCarrito" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idUsuario" Type="bigint" Nullable="false" />
+          <Property Name="cantidad" Type="int" />
+          <Property Name="precioUnitario" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="subtotal" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="idProducto" Type="int" />
+        </EntityType>
+        <EntityType Name="DetalleFactura">
+          <Key>
+            <PropertyRef Name="idDetalle" />
+          </Key>
+          <Property Name="idDetalle" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idFactura" Type="int" />
+          <Property Name="cantidad" Type="int" />
+          <Property Name="precioUnitario" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="subtotal" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="idProducto" Type="int" />
+        </EntityType>
+        <EntityType Name="DetalleOrdenCompra">
+          <Key>
+            <PropertyRef Name="idDetalle" />
+          </Key>
+          <Property Name="idDetalle" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idOrden" Type="int" />
+          <Property Name="idMaterial" Type="int" />
+          <Property Name="cantidad" Type="int" />
+          <Property Name="subtotalDinero" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="Empleados">
+          <Key>
+            <PropertyRef Name="idEmpleado" />
+          </Key>
+          <Property Name="idEmpleado" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="100" />
+          <Property Name="puesto" Type="varchar" MaxLength="50" />
+          <Property Name="celular" Type="varchar" MaxLength="15" />
+          <Property Name="correo" Type="varchar" MaxLength="100" />
+          <Property Name="salario" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="cedula" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Errores">
+          <Key>
+            <PropertyRef Name="IdErrores" />
+          </Key>
+          <Property Name="IdErrores" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdUsuario" Type="bigint" Nullable="false" />
+          <Property Name="Mensaje" Type="varchar(max)" Nullable="false" />
+          <Property Name="FechaHora" Type="datetime" Nullable="false" />
+          <Property Name="Url" Type="varchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Facturas">
+          <Key>
+            <PropertyRef Name="idFactura" />
+          </Key>
+          <Property Name="idFactura" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fechaEmision" Type="date" />
+          <Property Name="idEmpleado" Type="int" />
+          <Property Name="idCliente" Type="int" />
+          <Property Name="total" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="HorasExtras">
+          <Key>
+            <PropertyRef Name="IdHoraExtra" />
+          </Key>
+          <Property Name="IdHoraExtra" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdUsuario" Type="bigint" />
+          <Property Name="CantidadHoras" Type="decimal" Precision="5" Scale="2" Nullable="false" />
+          <Property Name="Fecha" Type="date" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Mantenimiento">
+          <Key>
+            <PropertyRef Name="idMantenimiento" />
+          </Key>
+          <Property Name="idMantenimiento" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idMaquina" Type="int" />
+          <Property Name="fechaMantenimiento" Type="date" />
+          <Property Name="tipoCorrectivoPreventivo" Type="varchar" MaxLength="50" />
+          <Property Name="descripcion" Type="text" />
+        </EntityType>
+        <EntityType Name="Maquinaria">
+          <Key>
+            <PropertyRef Name="idMaquina" />
+          </Key>
+          <Property Name="idMaquina" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nombre" Type="varchar" MaxLength="100" />
+          <Property Name="marca" Type="varchar" MaxLength="50" />
+          <Property Name="estado" Type="varchar" MaxLength="50" />
+          <Property Name="fechaAdquisicion" Type="date" />
+        </EntityType>
+        <EntityType Name="OrdenDeCompra">
+          <Key>
+            <PropertyRef Name="idOrden" />
+          </Key>
+          <Property Name="idOrden" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fecha" Type="date" />
+          <Property Name="idCliente" Type="int" />
+          <Property Name="idProveedor" Type="int" />
+          <Property Name="idEmpleado" Type="int" />
+          <Property Name="estado" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Productos">
+          <Key>
+            <PropertyRef Name="IdProducto" />
+          </Key>
+          <Property Name="IdProducto" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="50" />
+          <Property Name="Precio" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="IdProveedor" Type="int" />
+          <Property Name="Stock" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Proveedores">
+          <Key>
+            <PropertyRef Name="idProveedor" />
+          </Key>
+          <Property Name="idProveedor" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idEmpleado" Type="int" Nullable="false" />
+          <Property Name="nombreEmpresa" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="correo" Type="varchar" MaxLength="100" />
+          <Property Name="celular" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Rol">
+          <Key>
+            <PropertyRef Name="IdRol" />
+          </Key>
+          <Property Name="IdRol" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Usuarios">
+          <Key>
+            <PropertyRef Name="IdUsuario" />
+          </Key>
+          <Property Name="IdUsuario" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CedulaFisica" Type="int" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Contrasenna" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Correo" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="Telefono" Type="varchar" MaxLength="100" />
+          <Property Name="FechaNacimiento" Type="datetime" />
+          <Property Name="Direccion" Type="varchar" MaxLength="150" />
+          <Property Name="IdRol" Type="bigint" Nullable="false" />
+          <Property Name="Genero" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <Association Name="FK__DetalleFa__idFac__6EF57B66">
+          <End Role="Facturas" Type="Self.Facturas" Multiplicity="0..1" />
+          <End Role="DetalleFactura" Type="Self.DetalleFactura" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Facturas">
+              <PropertyRef Name="idFactura" />
+            </Principal>
+            <Dependent Role="DetalleFactura">
+              <PropertyRef Name="idFactura" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DetalleOr__idOrd__76969D2E">
+          <End Role="OrdenDeCompra" Type="Self.OrdenDeCompra" Multiplicity="0..1" />
+          <End Role="DetalleOrdenCompra" Type="Self.DetalleOrdenCompra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrdenDeCompra">
+              <PropertyRef Name="idOrden" />
+            </Principal>
+            <Dependent Role="DetalleOrdenCompra">
+              <PropertyRef Name="idOrden" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Facturas__idClie__6C190EBB">
+          <End Role="Clientes" Type="Self.Clientes" Multiplicity="0..1" />
+          <End Role="Facturas" Type="Self.Facturas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clientes">
+              <PropertyRef Name="idCliente" />
+            </Principal>
+            <Dependent Role="Facturas">
+              <PropertyRef Name="idCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Facturas__idEmpl__6B24EA82">
+          <End Role="Empleados" Type="Self.Empleados" Multiplicity="0..1" />
+          <End Role="Facturas" Type="Self.Facturas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleados">
+              <PropertyRef Name="idEmpleado" />
+            </Principal>
+            <Dependent Role="Facturas">
+              <PropertyRef Name="idEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Mantenimi__idMaq__68487DD7">
+          <End Role="Maquinaria" Type="Self.Maquinaria" Multiplicity="0..1" />
+          <End Role="Mantenimiento" Type="Self.Mantenimiento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Maquinaria">
+              <PropertyRef Name="idMaquina" />
+            </Principal>
+            <Dependent Role="Mantenimiento">
+              <PropertyRef Name="idMaquina" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrdenDeCo__idCli__71D1E811">
+          <End Role="Clientes" Type="Self.Clientes" Multiplicity="0..1" />
+          <End Role="OrdenDeCompra" Type="Self.OrdenDeCompra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clientes">
+              <PropertyRef Name="idCliente" />
+            </Principal>
+            <Dependent Role="OrdenDeCompra">
+              <PropertyRef Name="idCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrdenDeCo__idEmp__73BA3083">
+          <End Role="Empleados" Type="Self.Empleados" Multiplicity="0..1" />
+          <End Role="OrdenDeCompra" Type="Self.OrdenDeCompra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleados">
+              <PropertyRef Name="idEmpleado" />
+            </Principal>
+            <Dependent Role="OrdenDeCompra">
+              <PropertyRef Name="idEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AsignarTarea_Usuarios">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="0..1" />
+          <End Role="AsignarTarea" Type="Self.AsignarTarea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUsuario" />
+            </Principal>
+            <Dependent Role="AsignarTarea">
+              <PropertyRef Name="IdUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DetalleCarrito_Producto">
+          <End Role="Productos" Type="Self.Productos" Multiplicity="0..1" />
+          <End Role="DetalleCarrito" Type="Self.DetalleCarrito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Productos">
+              <PropertyRef Name="IdProducto" />
+            </Principal>
+            <Dependent Role="DetalleCarrito">
+              <PropertyRef Name="idProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DetalleCarrito_Usuario">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="1" />
+          <End Role="DetalleCarrito" Type="Self.DetalleCarrito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUsuario" />
+            </Principal>
+            <Dependent Role="DetalleCarrito">
+              <PropertyRef Name="idUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DetalleFactura_Producto">
+          <End Role="Productos" Type="Self.Productos" Multiplicity="0..1" />
+          <End Role="DetalleFactura" Type="Self.DetalleFactura" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Productos">
+              <PropertyRef Name="IdProducto" />
+            </Principal>
+            <Dependent Role="DetalleFactura">
+              <PropertyRef Name="idProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Errores_Usuario">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="1" />
+          <End Role="Errores" Type="Self.Errores" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUsuario" />
+            </Principal>
+            <Dependent Role="Errores">
+              <PropertyRef Name="IdUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HorasExtras_Usuarios">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="0..1" />
+          <End Role="HorasExtras" Type="Self.HorasExtras" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUsuario" />
+            </Principal>
+            <Dependent Role="HorasExtras">
+              <PropertyRef Name="IdUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrdenDeCompra_Proveedores_idProveedor">
+          <End Role="Proveedores" Type="Self.Proveedores" Multiplicity="0..1" />
+          <End Role="OrdenDeCompra" Type="Self.OrdenDeCompra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Proveedores">
+              <PropertyRef Name="idProveedor" />
+            </Principal>
+            <Dependent Role="OrdenDeCompra">
+              <PropertyRef Name="idProveedor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Productos_Proveedores_idProveedor">
+          <End Role="Proveedores" Type="Self.Proveedores" Multiplicity="0..1" />
+          <End Role="Productos" Type="Self.Productos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Proveedores">
+              <PropertyRef Name="idProveedor" />
+            </Principal>
+            <Dependent Role="Productos">
+              <PropertyRef Name="IdProveedor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Proveedores_Empleados_ID">
+          <End Role="Empleados" Type="Self.Empleados" Multiplicity="1" />
+          <End Role="Proveedores" Type="Self.Proveedores" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleados">
+              <PropertyRef Name="idEmpleado" />
+            </Principal>
+            <Dependent Role="Proveedores">
+              <PropertyRef Name="idEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Usuarios_Rol">
+          <End Role="Rol" Type="Self.Rol" Multiplicity="1" />
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Rol">
+              <PropertyRef Name="IdRol" />
+            </Principal>
+            <Dependent Role="Usuarios">
+              <PropertyRef Name="IdRol" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="CrearCuenta" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="CedulaFisica" Type="bigint" Mode="In" />
+          <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+          <Parameter Name="Correo" Type="nvarchar" Mode="In" />
+          <Parameter Name="Contrasenna" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="ObtenerSubtotalCarrito" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="idUsuario" Type="bigint" Mode="In" />
+        </Function>
+        <Function Name="ValidarInicioSesion" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Correo" Type="varchar" Mode="In" />
+          <Parameter Name="Contrasenna" Type="nvarchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="taller_picadoModelStoreContainer">
+          <EntitySet Name="AsignarTarea" EntityType="Self.AsignarTarea" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Clientes" EntityType="Self.Clientes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DetalleCarrito" EntityType="Self.DetalleCarrito" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DetalleFactura" EntityType="Self.DetalleFactura" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DetalleOrdenCompra" EntityType="Self.DetalleOrdenCompra" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Empleados" EntityType="Self.Empleados" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Errores" EntityType="Self.Errores" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Facturas" EntityType="Self.Facturas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HorasExtras" EntityType="Self.HorasExtras" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Mantenimiento" EntityType="Self.Mantenimiento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Maquinaria" EntityType="Self.Maquinaria" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrdenDeCompra" EntityType="Self.OrdenDeCompra" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Productos" EntityType="Self.Productos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Proveedores" EntityType="Self.Proveedores" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Rol" EntityType="Self.Rol" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Usuarios" EntityType="Self.Usuarios" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__DetalleFa__idFac__6EF57B66" Association="Self.FK__DetalleFa__idFac__6EF57B66">
+            <End Role="Facturas" EntitySet="Facturas" />
+            <End Role="DetalleFactura" EntitySet="DetalleFactura" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DetalleOr__idOrd__76969D2E" Association="Self.FK__DetalleOr__idOrd__76969D2E">
+            <End Role="OrdenDeCompra" EntitySet="OrdenDeCompra" />
+            <End Role="DetalleOrdenCompra" EntitySet="DetalleOrdenCompra" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Facturas__idClie__6C190EBB" Association="Self.FK__Facturas__idClie__6C190EBB">
+            <End Role="Clientes" EntitySet="Clientes" />
+            <End Role="Facturas" EntitySet="Facturas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Facturas__idEmpl__6B24EA82" Association="Self.FK__Facturas__idEmpl__6B24EA82">
+            <End Role="Empleados" EntitySet="Empleados" />
+            <End Role="Facturas" EntitySet="Facturas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Mantenimi__idMaq__68487DD7" Association="Self.FK__Mantenimi__idMaq__68487DD7">
+            <End Role="Maquinaria" EntitySet="Maquinaria" />
+            <End Role="Mantenimiento" EntitySet="Mantenimiento" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrdenDeCo__idCli__71D1E811" Association="Self.FK__OrdenDeCo__idCli__71D1E811">
+            <End Role="Clientes" EntitySet="Clientes" />
+            <End Role="OrdenDeCompra" EntitySet="OrdenDeCompra" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrdenDeCo__idEmp__73BA3083" Association="Self.FK__OrdenDeCo__idEmp__73BA3083">
+            <End Role="Empleados" EntitySet="Empleados" />
+            <End Role="OrdenDeCompra" EntitySet="OrdenDeCompra" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AsignarTarea_Usuarios" Association="Self.FK_AsignarTarea_Usuarios">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="AsignarTarea" EntitySet="AsignarTarea" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DetalleCarrito_Producto" Association="Self.FK_DetalleCarrito_Producto">
+            <End Role="Productos" EntitySet="Productos" />
+            <End Role="DetalleCarrito" EntitySet="DetalleCarrito" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DetalleCarrito_Usuario" Association="Self.FK_DetalleCarrito_Usuario">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="DetalleCarrito" EntitySet="DetalleCarrito" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DetalleFactura_Producto" Association="Self.FK_DetalleFactura_Producto">
+            <End Role="Productos" EntitySet="Productos" />
+            <End Role="DetalleFactura" EntitySet="DetalleFactura" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Errores_Usuario" Association="Self.FK_Errores_Usuario">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Errores" EntitySet="Errores" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HorasExtras_Usuarios" Association="Self.FK_HorasExtras_Usuarios">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="HorasExtras" EntitySet="HorasExtras" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrdenDeCompra_Proveedores_idProveedor" Association="Self.FK_OrdenDeCompra_Proveedores_idProveedor">
+            <End Role="Proveedores" EntitySet="Proveedores" />
+            <End Role="OrdenDeCompra" EntitySet="OrdenDeCompra" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Productos_Proveedores_idProveedor" Association="Self.FK_Productos_Proveedores_idProveedor">
+            <End Role="Proveedores" EntitySet="Proveedores" />
+            <End Role="Productos" EntitySet="Productos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Proveedores_Empleados_ID" Association="Self.FK_Proveedores_Empleados_ID">
+            <End Role="Empleados" EntitySet="Empleados" />
+            <End Role="Proveedores" EntitySet="Proveedores" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Usuarios_Rol" Association="Self.FK_Usuarios_Rol">
+            <End Role="Rol" EntitySet="Rol" />
+            <End Role="Usuarios" EntitySet="Usuarios" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="taller_picadoModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AsignarTarea">
+          <Key>
+            <PropertyRef Name="idAsignarTarea" />
+          </Key>
+          <Property Name="idAsignarTarea" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="descripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="estado" Type="Boolean" />
+          <Property Name="fechaInicio" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IdUsuario" Type="Int64" />
+          <NavigationProperty Name="Usuarios" Relationship="Self.FK_AsignarTarea_Usuarios" FromRole="AsignarTarea" ToRole="Usuarios" />
+        </EntityType>
+        <EntityType Name="Clientes">
+          <Key>
+            <PropertyRef Name="idCliente" />
+          </Key>
+          <Property Name="idCliente" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="cedula" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="celular" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="correo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Facturas" Relationship="Self.FK__Facturas__idClie__6C190EBB" FromRole="Clientes" ToRole="Facturas" />
+          <NavigationProperty Name="OrdenDeCompra" Relationship="Self.FK__OrdenDeCo__idCli__71D1E811" FromRole="Clientes" ToRole="OrdenDeCompra" />
+        </EntityType>
+        <EntityType Name="DetalleCarrito">
+          <Key>
+            <PropertyRef Name="idDetalleCarrito" />
+          </Key>
+          <Property Name="idDetalleCarrito" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idUsuario" Type="Int64" Nullable="false" />
+          <Property Name="cantidad" Type="Int32" />
+          <Property Name="precioUnitario" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="subtotal" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="idProducto" Type="Int32" />
+          <NavigationProperty Name="Productos" Relationship="Self.FK_DetalleCarrito_Producto" FromRole="DetalleCarrito" ToRole="Productos" />
+          <NavigationProperty Name="Usuarios" Relationship="Self.FK_DetalleCarrito_Usuario" FromRole="DetalleCarrito" ToRole="Usuarios" />
+        </EntityType>
+        <EntityType Name="DetalleFactura">
+          <Key>
+            <PropertyRef Name="idDetalle" />
+          </Key>
+          <Property Name="idDetalle" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idFactura" Type="Int32" />
+          <Property Name="cantidad" Type="Int32" />
+          <Property Name="precioUnitario" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="subtotal" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="idProducto" Type="Int32" />
+          <NavigationProperty Name="Facturas" Relationship="Self.FK__DetalleFa__idFac__6EF57B66" FromRole="DetalleFactura" ToRole="Facturas" />
+          <NavigationProperty Name="Productos" Relationship="Self.FK_DetalleFactura_Producto" FromRole="DetalleFactura" ToRole="Productos" />
+        </EntityType>
+        <EntityType Name="DetalleOrdenCompra">
+          <Key>
+            <PropertyRef Name="idDetalle" />
+          </Key>
+          <Property Name="idDetalle" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idOrden" Type="Int32" />
+          <Property Name="idMaterial" Type="Int32" />
+          <Property Name="cantidad" Type="Int32" />
+          <Property Name="subtotalDinero" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="OrdenDeCompra" Relationship="Self.FK__DetalleOr__idOrd__76969D2E" FromRole="DetalleOrdenCompra" ToRole="OrdenDeCompra" />
+        </EntityType>
+        <EntityType Name="Empleados">
+          <Key>
+            <PropertyRef Name="idEmpleado" />
+          </Key>
+          <Property Name="idEmpleado" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="puesto" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="celular" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="correo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="salario" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="cedula" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Facturas" Relationship="Self.FK__Facturas__idEmpl__6B24EA82" FromRole="Empleados" ToRole="Facturas" />
+          <NavigationProperty Name="OrdenDeCompra" Relationship="Self.FK__OrdenDeCo__idEmp__73BA3083" FromRole="Empleados" ToRole="OrdenDeCompra" />
+          <NavigationProperty Name="Proveedores" Relationship="Self.FK_Proveedores_Empleados_ID" FromRole="Empleados" ToRole="Proveedores" />
+        </EntityType>
+        <EntityType Name="Errores">
+          <Key>
+            <PropertyRef Name="IdErrores" />
+          </Key>
+          <Property Name="IdErrores" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdUsuario" Type="Int64" Nullable="false" />
+          <Property Name="Mensaje" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaHora" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Url" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Usuarios" Relationship="Self.FK_Errores_Usuario" FromRole="Errores" ToRole="Usuarios" />
+        </EntityType>
+        <EntityType Name="Facturas">
+          <Key>
+            <PropertyRef Name="idFactura" />
+          </Key>
+          <Property Name="idFactura" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fechaEmision" Type="DateTime" Precision="0" />
+          <Property Name="idEmpleado" Type="Int32" />
+          <Property Name="idCliente" Type="Int32" />
+          <Property Name="total" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="Clientes" Relationship="Self.FK__Facturas__idClie__6C190EBB" FromRole="Facturas" ToRole="Clientes" />
+          <NavigationProperty Name="DetalleFactura" Relationship="Self.FK__DetalleFa__idFac__6EF57B66" FromRole="Facturas" ToRole="DetalleFactura" />
+          <NavigationProperty Name="Empleados" Relationship="Self.FK__Facturas__idEmpl__6B24EA82" FromRole="Facturas" ToRole="Empleados" />
+        </EntityType>
+        <EntityType Name="HorasExtras">
+          <Key>
+            <PropertyRef Name="IdHoraExtra" />
+          </Key>
+          <Property Name="IdHoraExtra" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdUsuario" Type="Int64" />
+          <Property Name="CantidadHoras" Type="Decimal" Precision="5" Scale="2" Nullable="false" />
+          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Descripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Usuarios" Relationship="Self.FK_HorasExtras_Usuarios" FromRole="HorasExtras" ToRole="Usuarios" />
+        </EntityType>
+        <EntityType Name="Mantenimiento">
+          <Key>
+            <PropertyRef Name="idMantenimiento" />
+          </Key>
+          <Property Name="idMantenimiento" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idMaquina" Type="Int32" />
+          <Property Name="fechaMantenimiento" Type="DateTime" Precision="0" />
+          <Property Name="tipoCorrectivoPreventivo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="descripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Maquinaria" Relationship="Self.FK__Mantenimi__idMaq__68487DD7" FromRole="Mantenimiento" ToRole="Maquinaria" />
+        </EntityType>
+        <EntityType Name="Maquinaria">
+          <Key>
+            <PropertyRef Name="idMaquina" />
+          </Key>
+          <Property Name="idMaquina" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="marca" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="estado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="fechaAdquisicion" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Mantenimiento" Relationship="Self.FK__Mantenimi__idMaq__68487DD7" FromRole="Maquinaria" ToRole="Mantenimiento" />
+        </EntityType>
+        <EntityType Name="OrdenDeCompra">
+          <Key>
+            <PropertyRef Name="idOrden" />
+          </Key>
+          <Property Name="idOrden" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fecha" Type="DateTime" Precision="0" />
+          <Property Name="idCliente" Type="Int32" />
+          <Property Name="idProveedor" Type="Int32" />
+          <Property Name="idEmpleado" Type="Int32" />
+          <Property Name="estado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Clientes" Relationship="Self.FK__OrdenDeCo__idCli__71D1E811" FromRole="OrdenDeCompra" ToRole="Clientes" />
+          <NavigationProperty Name="DetalleOrdenCompra" Relationship="Self.FK__DetalleOr__idOrd__76969D2E" FromRole="OrdenDeCompra" ToRole="DetalleOrdenCompra" />
+          <NavigationProperty Name="Empleados" Relationship="Self.FK__OrdenDeCo__idEmp__73BA3083" FromRole="OrdenDeCompra" ToRole="Empleados" />
+          <NavigationProperty Name="Proveedores" Relationship="Self.FK_OrdenDeCompra_Proveedores_idProveedor" FromRole="OrdenDeCompra" ToRole="Proveedores" />
+        </EntityType>
+        <EntityType Name="Productos">
+          <Key>
+            <PropertyRef Name="IdProducto" />
+          </Key>
+          <Property Name="IdProducto" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Precio" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="IdProveedor" Type="Int32" />
+          <Property Name="Stock" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="DetalleCarrito" Relationship="Self.FK_DetalleCarrito_Producto" FromRole="Productos" ToRole="DetalleCarrito" />
+          <NavigationProperty Name="DetalleFactura" Relationship="Self.FK_DetalleFactura_Producto" FromRole="Productos" ToRole="DetalleFactura" />
+          <NavigationProperty Name="Proveedores" Relationship="Self.FK_Productos_Proveedores_idProveedor" FromRole="Productos" ToRole="Proveedores" />
+        </EntityType>
+        <EntityType Name="Proveedores">
+          <Key>
+            <PropertyRef Name="idProveedor" />
+          </Key>
+          <Property Name="idProveedor" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idEmpleado" Type="Int32" Nullable="false" />
+          <Property Name="nombreEmpresa" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="correo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="celular" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Empleados" Relationship="Self.FK_Proveedores_Empleados_ID" FromRole="Proveedores" ToRole="Empleados" />
+          <NavigationProperty Name="OrdenDeCompra" Relationship="Self.FK_OrdenDeCompra_Proveedores_idProveedor" FromRole="Proveedores" ToRole="OrdenDeCompra" />
+          <NavigationProperty Name="Productos" Relationship="Self.FK_Productos_Proveedores_idProveedor" FromRole="Proveedores" ToRole="Productos" />
+        </EntityType>
+        <EntityType Name="Rol">
+          <Key>
+            <PropertyRef Name="IdRol" />
+          </Key>
+          <Property Name="IdRol" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Descripcion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Usuarios" Relationship="Self.FK_Usuarios_Rol" FromRole="Rol" ToRole="Usuarios" />
+        </EntityType>
+        <EntityType Name="Usuarios">
+          <Key>
+            <PropertyRef Name="IdUsuario" />
+          </Key>
+          <Property Name="IdUsuario" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CedulaFisica" Type="Int32" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Contrasenna" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Correo" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Telefono" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FechaNacimiento" Type="DateTime" Precision="3" />
+          <Property Name="Direccion" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="IdRol" Type="Int64" Nullable="false" />
+          <Property Name="Genero" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AsignarTarea" Relationship="Self.FK_AsignarTarea_Usuarios" FromRole="Usuarios" ToRole="AsignarTarea" />
+          <NavigationProperty Name="DetalleCarrito" Relationship="Self.FK_DetalleCarrito_Usuario" FromRole="Usuarios" ToRole="DetalleCarrito" />
+          <NavigationProperty Name="Errores" Relationship="Self.FK_Errores_Usuario" FromRole="Usuarios" ToRole="Errores" />
+          <NavigationProperty Name="HorasExtras" Relationship="Self.FK_HorasExtras_Usuarios" FromRole="Usuarios" ToRole="HorasExtras" />
+          <NavigationProperty Name="Rol" Relationship="Self.FK_Usuarios_Rol" FromRole="Usuarios" ToRole="Rol" />
+        </EntityType>
+        <Association Name="FK_AsignarTarea_Usuarios">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="0..1" />
+          <End Role="AsignarTarea" Type="Self.AsignarTarea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUsuario" />
+            </Principal>
+            <Dependent Role="AsignarTarea">
+              <PropertyRef Name="IdUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Facturas__idClie__6C190EBB">
+          <End Role="Clientes" Type="Self.Clientes" Multiplicity="0..1" />
+          <End Role="Facturas" Type="Self.Facturas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clientes">
+              <PropertyRef Name="idCliente" />
+            </Principal>
+            <Dependent Role="Facturas">
+              <PropertyRef Name="idCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrdenDeCo__idCli__71D1E811">
+          <End Role="Clientes" Type="Self.Clientes" Multiplicity="0..1" />
+          <End Role="OrdenDeCompra" Type="Self.OrdenDeCompra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clientes">
+              <PropertyRef Name="idCliente" />
+            </Principal>
+            <Dependent Role="OrdenDeCompra">
+              <PropertyRef Name="idCliente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DetalleCarrito_Producto">
+          <End Role="Productos" Type="Self.Productos" Multiplicity="0..1" />
+          <End Role="DetalleCarrito" Type="Self.DetalleCarrito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Productos">
+              <PropertyRef Name="IdProducto" />
+            </Principal>
+            <Dependent Role="DetalleCarrito">
+              <PropertyRef Name="idProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DetalleCarrito_Usuario">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="1" />
+          <End Role="DetalleCarrito" Type="Self.DetalleCarrito" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUsuario" />
+            </Principal>
+            <Dependent Role="DetalleCarrito">
+              <PropertyRef Name="idUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DetalleFa__idFac__6EF57B66">
+          <End Role="Facturas" Type="Self.Facturas" Multiplicity="0..1" />
+          <End Role="DetalleFactura" Type="Self.DetalleFactura" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Facturas">
+              <PropertyRef Name="idFactura" />
+            </Principal>
+            <Dependent Role="DetalleFactura">
+              <PropertyRef Name="idFactura" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DetalleFactura_Producto">
+          <End Role="Productos" Type="Self.Productos" Multiplicity="0..1" />
+          <End Role="DetalleFactura" Type="Self.DetalleFactura" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Productos">
+              <PropertyRef Name="IdProducto" />
+            </Principal>
+            <Dependent Role="DetalleFactura">
+              <PropertyRef Name="idProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DetalleOr__idOrd__76969D2E">
+          <End Role="OrdenDeCompra" Type="Self.OrdenDeCompra" Multiplicity="0..1" />
+          <End Role="DetalleOrdenCompra" Type="Self.DetalleOrdenCompra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrdenDeCompra">
+              <PropertyRef Name="idOrden" />
+            </Principal>
+            <Dependent Role="DetalleOrdenCompra">
+              <PropertyRef Name="idOrden" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Facturas__idEmpl__6B24EA82">
+          <End Role="Empleados" Type="Self.Empleados" Multiplicity="0..1" />
+          <End Role="Facturas" Type="Self.Facturas" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleados">
+              <PropertyRef Name="idEmpleado" />
+            </Principal>
+            <Dependent Role="Facturas">
+              <PropertyRef Name="idEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrdenDeCo__idEmp__73BA3083">
+          <End Role="Empleados" Type="Self.Empleados" Multiplicity="0..1" />
+          <End Role="OrdenDeCompra" Type="Self.OrdenDeCompra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleados">
+              <PropertyRef Name="idEmpleado" />
+            </Principal>
+            <Dependent Role="OrdenDeCompra">
+              <PropertyRef Name="idEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Proveedores_Empleados_ID">
+          <End Role="Empleados" Type="Self.Empleados" Multiplicity="1" />
+          <End Role="Proveedores" Type="Self.Proveedores" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleados">
+              <PropertyRef Name="idEmpleado" />
+            </Principal>
+            <Dependent Role="Proveedores">
+              <PropertyRef Name="idEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Errores_Usuario">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="1" />
+          <End Role="Errores" Type="Self.Errores" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUsuario" />
+            </Principal>
+            <Dependent Role="Errores">
+              <PropertyRef Name="IdUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HorasExtras_Usuarios">
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="0..1" />
+          <End Role="HorasExtras" Type="Self.HorasExtras" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuarios">
+              <PropertyRef Name="IdUsuario" />
+            </Principal>
+            <Dependent Role="HorasExtras">
+              <PropertyRef Name="IdUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Mantenimi__idMaq__68487DD7">
+          <End Role="Maquinaria" Type="Self.Maquinaria" Multiplicity="0..1" />
+          <End Role="Mantenimiento" Type="Self.Mantenimiento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Maquinaria">
+              <PropertyRef Name="idMaquina" />
+            </Principal>
+            <Dependent Role="Mantenimiento">
+              <PropertyRef Name="idMaquina" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrdenDeCompra_Proveedores_idProveedor">
+          <End Role="Proveedores" Type="Self.Proveedores" Multiplicity="0..1" />
+          <End Role="OrdenDeCompra" Type="Self.OrdenDeCompra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Proveedores">
+              <PropertyRef Name="idProveedor" />
+            </Principal>
+            <Dependent Role="OrdenDeCompra">
+              <PropertyRef Name="idProveedor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Productos_Proveedores_idProveedor">
+          <End Role="Proveedores" Type="Self.Proveedores" Multiplicity="0..1" />
+          <End Role="Productos" Type="Self.Productos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Proveedores">
+              <PropertyRef Name="idProveedor" />
+            </Principal>
+            <Dependent Role="Productos">
+              <PropertyRef Name="IdProveedor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Usuarios_Rol">
+          <End Role="Rol" Type="Self.Rol" Multiplicity="1" />
+          <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Rol">
+              <PropertyRef Name="IdRol" />
+            </Principal>
+            <Dependent Role="Usuarios">
+              <PropertyRef Name="IdRol" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="taller_picadoEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AsignarTarea" EntityType="Self.AsignarTarea" />
+          <EntitySet Name="Clientes" EntityType="Self.Clientes" />
+          <EntitySet Name="DetalleCarrito" EntityType="Self.DetalleCarrito" />
+          <EntitySet Name="DetalleFactura" EntityType="Self.DetalleFactura" />
+          <EntitySet Name="DetalleOrdenCompra" EntityType="Self.DetalleOrdenCompra" />
+          <EntitySet Name="Empleados" EntityType="Self.Empleados" />
+          <EntitySet Name="Errores" EntityType="Self.Errores" />
+          <EntitySet Name="Facturas" EntityType="Self.Facturas" />
+          <EntitySet Name="HorasExtras" EntityType="Self.HorasExtras" />
+          <EntitySet Name="Mantenimiento" EntityType="Self.Mantenimiento" />
+          <EntitySet Name="Maquinaria" EntityType="Self.Maquinaria" />
+          <EntitySet Name="OrdenDeCompra" EntityType="Self.OrdenDeCompra" />
+          <EntitySet Name="Productos" EntityType="Self.Productos" />
+          <EntitySet Name="Proveedores" EntityType="Self.Proveedores" />
+          <EntitySet Name="Rol" EntityType="Self.Rol" />
+          <EntitySet Name="Usuarios" EntityType="Self.Usuarios" />
+          <AssociationSet Name="FK_AsignarTarea_Usuarios" Association="Self.FK_AsignarTarea_Usuarios">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="AsignarTarea" EntitySet="AsignarTarea" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Facturas__idClie__6C190EBB" Association="Self.FK__Facturas__idClie__6C190EBB">
+            <End Role="Clientes" EntitySet="Clientes" />
+            <End Role="Facturas" EntitySet="Facturas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrdenDeCo__idCli__71D1E811" Association="Self.FK__OrdenDeCo__idCli__71D1E811">
+            <End Role="Clientes" EntitySet="Clientes" />
+            <End Role="OrdenDeCompra" EntitySet="OrdenDeCompra" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DetalleCarrito_Producto" Association="Self.FK_DetalleCarrito_Producto">
+            <End Role="Productos" EntitySet="Productos" />
+            <End Role="DetalleCarrito" EntitySet="DetalleCarrito" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DetalleCarrito_Usuario" Association="Self.FK_DetalleCarrito_Usuario">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="DetalleCarrito" EntitySet="DetalleCarrito" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DetalleFa__idFac__6EF57B66" Association="Self.FK__DetalleFa__idFac__6EF57B66">
+            <End Role="Facturas" EntitySet="Facturas" />
+            <End Role="DetalleFactura" EntitySet="DetalleFactura" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DetalleFactura_Producto" Association="Self.FK_DetalleFactura_Producto">
+            <End Role="Productos" EntitySet="Productos" />
+            <End Role="DetalleFactura" EntitySet="DetalleFactura" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DetalleOr__idOrd__76969D2E" Association="Self.FK__DetalleOr__idOrd__76969D2E">
+            <End Role="OrdenDeCompra" EntitySet="OrdenDeCompra" />
+            <End Role="DetalleOrdenCompra" EntitySet="DetalleOrdenCompra" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Facturas__idEmpl__6B24EA82" Association="Self.FK__Facturas__idEmpl__6B24EA82">
+            <End Role="Empleados" EntitySet="Empleados" />
+            <End Role="Facturas" EntitySet="Facturas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrdenDeCo__idEmp__73BA3083" Association="Self.FK__OrdenDeCo__idEmp__73BA3083">
+            <End Role="Empleados" EntitySet="Empleados" />
+            <End Role="OrdenDeCompra" EntitySet="OrdenDeCompra" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Proveedores_Empleados_ID" Association="Self.FK_Proveedores_Empleados_ID">
+            <End Role="Empleados" EntitySet="Empleados" />
+            <End Role="Proveedores" EntitySet="Proveedores" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Errores_Usuario" Association="Self.FK_Errores_Usuario">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="Errores" EntitySet="Errores" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HorasExtras_Usuarios" Association="Self.FK_HorasExtras_Usuarios">
+            <End Role="Usuarios" EntitySet="Usuarios" />
+            <End Role="HorasExtras" EntitySet="HorasExtras" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Mantenimi__idMaq__68487DD7" Association="Self.FK__Mantenimi__idMaq__68487DD7">
+            <End Role="Maquinaria" EntitySet="Maquinaria" />
+            <End Role="Mantenimiento" EntitySet="Mantenimiento" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrdenDeCompra_Proveedores_idProveedor" Association="Self.FK_OrdenDeCompra_Proveedores_idProveedor">
+            <End Role="Proveedores" EntitySet="Proveedores" />
+            <End Role="OrdenDeCompra" EntitySet="OrdenDeCompra" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Productos_Proveedores_idProveedor" Association="Self.FK_Productos_Proveedores_idProveedor">
+            <End Role="Proveedores" EntitySet="Proveedores" />
+            <End Role="Productos" EntitySet="Productos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Usuarios_Rol" Association="Self.FK_Usuarios_Rol">
+            <End Role="Rol" EntitySet="Rol" />
+            <End Role="Usuarios" EntitySet="Usuarios" />
+          </AssociationSet>
+          <FunctionImport Name="CrearCuenta">
+            <Parameter Name="CedulaFisica" Mode="In" Type="Int64" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="Contrasenna" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="ObtenerSubtotalCarrito" ReturnType="Collection(Decimal)">
+          <Parameter Name="idUsuario" Mode="In" Type="Int64" />
+          </FunctionImport>
+          <FunctionImport Name="ValidarInicioSesion" ReturnType="Collection(taller_picadoModel.ValidarInicioSesion_Result)">
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="Contrasenna" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="ValidarInicioSesion_Result">
+          <Property Type="Int64" Name="IdUsuario" Nullable="false" />
+          <Property Type="Int32" Name="CedulaFisica" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Correo" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Contrasenna" Nullable="false" MaxLength="100" />
+          <Property Type="Int64" Name="IdRol" Nullable="false" />
+          <Property Type="String" Name="Descripcion" Nullable="false" MaxLength="100" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="taller_picadoModelStoreContainer" CdmEntityContainer="taller_picadoEntities">
+          <EntitySetMapping Name="AsignarTarea">
+            <EntityTypeMapping TypeName="taller_picadoModel.AsignarTarea">
+              <MappingFragment StoreEntitySet="AsignarTarea">
+                <ScalarProperty Name="idAsignarTarea" ColumnName="idAsignarTarea" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+                <ScalarProperty Name="fechaInicio" ColumnName="fechaInicio" />
+                <ScalarProperty Name="IdUsuario" ColumnName="IdUsuario" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Clientes">
+            <EntityTypeMapping TypeName="taller_picadoModel.Clientes">
+              <MappingFragment StoreEntitySet="Clientes">
+                <ScalarProperty Name="idCliente" ColumnName="idCliente" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="cedula" ColumnName="cedula" />
+                <ScalarProperty Name="celular" ColumnName="celular" />
+                <ScalarProperty Name="correo" ColumnName="correo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DetalleCarrito">
+            <EntityTypeMapping TypeName="taller_picadoModel.DetalleCarrito">
+              <MappingFragment StoreEntitySet="DetalleCarrito">
+                <ScalarProperty Name="idDetalleCarrito" ColumnName="idDetalleCarrito" />
+                <ScalarProperty Name="idUsuario" ColumnName="idUsuario" />
+                <ScalarProperty Name="cantidad" ColumnName="cantidad" />
+                <ScalarProperty Name="precioUnitario" ColumnName="precioUnitario" />
+                <ScalarProperty Name="subtotal" ColumnName="subtotal" />
+                <ScalarProperty Name="idProducto" ColumnName="idProducto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DetalleFactura">
+            <EntityTypeMapping TypeName="taller_picadoModel.DetalleFactura">
+              <MappingFragment StoreEntitySet="DetalleFactura">
+                <ScalarProperty Name="idDetalle" ColumnName="idDetalle" />
+                <ScalarProperty Name="idFactura" ColumnName="idFactura" />
+                <ScalarProperty Name="cantidad" ColumnName="cantidad" />
+                <ScalarProperty Name="precioUnitario" ColumnName="precioUnitario" />
+                <ScalarProperty Name="subtotal" ColumnName="subtotal" />
+                <ScalarProperty Name="idProducto" ColumnName="idProducto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DetalleOrdenCompra">
+            <EntityTypeMapping TypeName="taller_picadoModel.DetalleOrdenCompra">
+              <MappingFragment StoreEntitySet="DetalleOrdenCompra">
+                <ScalarProperty Name="idDetalle" ColumnName="idDetalle" />
+                <ScalarProperty Name="idOrden" ColumnName="idOrden" />
+                <ScalarProperty Name="idMaterial" ColumnName="idMaterial" />
+                <ScalarProperty Name="cantidad" ColumnName="cantidad" />
+                <ScalarProperty Name="subtotalDinero" ColumnName="subtotalDinero" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Empleados">
+            <EntityTypeMapping TypeName="taller_picadoModel.Empleados">
+              <MappingFragment StoreEntitySet="Empleados">
+                <ScalarProperty Name="idEmpleado" ColumnName="idEmpleado" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="puesto" ColumnName="puesto" />
+                <ScalarProperty Name="celular" ColumnName="celular" />
+                <ScalarProperty Name="correo" ColumnName="correo" />
+                <ScalarProperty Name="salario" ColumnName="salario" />
+                <ScalarProperty Name="cedula" ColumnName="cedula" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Errores">
+            <EntityTypeMapping TypeName="taller_picadoModel.Errores">
+              <MappingFragment StoreEntitySet="Errores">
+                <ScalarProperty Name="IdErrores" ColumnName="IdErrores" />
+                <ScalarProperty Name="IdUsuario" ColumnName="IdUsuario" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+                <ScalarProperty Name="FechaHora" ColumnName="FechaHora" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Facturas">
+            <EntityTypeMapping TypeName="taller_picadoModel.Facturas">
+              <MappingFragment StoreEntitySet="Facturas">
+                <ScalarProperty Name="idFactura" ColumnName="idFactura" />
+                <ScalarProperty Name="fechaEmision" ColumnName="fechaEmision" />
+                <ScalarProperty Name="idEmpleado" ColumnName="idEmpleado" />
+                <ScalarProperty Name="idCliente" ColumnName="idCliente" />
+                <ScalarProperty Name="total" ColumnName="total" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HorasExtras">
+            <EntityTypeMapping TypeName="taller_picadoModel.HorasExtras">
+              <MappingFragment StoreEntitySet="HorasExtras">
+                <ScalarProperty Name="IdHoraExtra" ColumnName="IdHoraExtra" />
+                <ScalarProperty Name="IdUsuario" ColumnName="IdUsuario" />
+                <ScalarProperty Name="CantidadHoras" ColumnName="CantidadHoras" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Mantenimiento">
+            <EntityTypeMapping TypeName="taller_picadoModel.Mantenimiento">
+              <MappingFragment StoreEntitySet="Mantenimiento">
+                <ScalarProperty Name="idMantenimiento" ColumnName="idMantenimiento" />
+                <ScalarProperty Name="idMaquina" ColumnName="idMaquina" />
+                <ScalarProperty Name="fechaMantenimiento" ColumnName="fechaMantenimiento" />
+                <ScalarProperty Name="tipoCorrectivoPreventivo" ColumnName="tipoCorrectivoPreventivo" />
+                <ScalarProperty Name="descripcion" ColumnName="descripcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Maquinaria">
+            <EntityTypeMapping TypeName="taller_picadoModel.Maquinaria">
+              <MappingFragment StoreEntitySet="Maquinaria">
+                <ScalarProperty Name="idMaquina" ColumnName="idMaquina" />
+                <ScalarProperty Name="nombre" ColumnName="nombre" />
+                <ScalarProperty Name="marca" ColumnName="marca" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+                <ScalarProperty Name="fechaAdquisicion" ColumnName="fechaAdquisicion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrdenDeCompra">
+            <EntityTypeMapping TypeName="taller_picadoModel.OrdenDeCompra">
+              <MappingFragment StoreEntitySet="OrdenDeCompra">
+                <ScalarProperty Name="idOrden" ColumnName="idOrden" />
+                <ScalarProperty Name="fecha" ColumnName="fecha" />
+                <ScalarProperty Name="idCliente" ColumnName="idCliente" />
+                <ScalarProperty Name="idProveedor" ColumnName="idProveedor" />
+                <ScalarProperty Name="idEmpleado" ColumnName="idEmpleado" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Productos">
+            <EntityTypeMapping TypeName="taller_picadoModel.Productos">
+              <MappingFragment StoreEntitySet="Productos">
+                <ScalarProperty Name="IdProducto" ColumnName="IdProducto" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="IdProveedor" ColumnName="IdProveedor" />
+                <ScalarProperty Name="Stock" ColumnName="Stock" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Proveedores">
+            <EntityTypeMapping TypeName="taller_picadoModel.Proveedores">
+              <MappingFragment StoreEntitySet="Proveedores">
+                <ScalarProperty Name="idProveedor" ColumnName="idProveedor" />
+                <ScalarProperty Name="idEmpleado" ColumnName="idEmpleado" />
+                <ScalarProperty Name="nombreEmpresa" ColumnName="nombreEmpresa" />
+                <ScalarProperty Name="correo" ColumnName="correo" />
+                <ScalarProperty Name="celular" ColumnName="celular" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Rol">
+            <EntityTypeMapping TypeName="taller_picadoModel.Rol">
+              <MappingFragment StoreEntitySet="Rol">
+                <ScalarProperty Name="IdRol" ColumnName="IdRol" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Usuarios">
+            <EntityTypeMapping TypeName="taller_picadoModel.Usuarios">
+              <MappingFragment StoreEntitySet="Usuarios">
+                <ScalarProperty Name="IdUsuario" ColumnName="IdUsuario" />
+                <ScalarProperty Name="CedulaFisica" ColumnName="CedulaFisica" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Contrasenna" ColumnName="Contrasenna" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="FechaNacimiento" ColumnName="FechaNacimiento" />
+                <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+                <ScalarProperty Name="IdRol" ColumnName="IdRol" />
+                <ScalarProperty Name="Genero" ColumnName="Genero" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="CrearCuenta" FunctionName="taller_picadoModel.Store.CrearCuenta" />
+          <FunctionImportMapping FunctionImportName="ObtenerSubtotalCarrito" FunctionName="taller_picadoModel.Store.ObtenerSubtotalCarrito" />
+          <FunctionImportMapping FunctionImportName="ValidarInicioSesion" FunctionName="taller_picadoModel.Store.ValidarInicioSesion">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="taller_picadoModel.ValidarInicioSesion_Result">
+                <ScalarProperty Name="IdUsuario" ColumnName="IdUsuario" />
+                <ScalarProperty Name="CedulaFisica" ColumnName="CedulaFisica" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="Contrasenna" ColumnName="Contrasenna" />
+                <ScalarProperty Name="IdRol" ColumnName="IdRol" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

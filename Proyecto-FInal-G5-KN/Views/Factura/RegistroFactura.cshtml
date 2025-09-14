@@ -1,0 +1,90 @@
+﻿@model List<Proyecto_FInal_G5_KN.Models.Factura>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+<div class="auth-wrapper d-flex flex-column align-items-center pt-4" style="background-color: #ffffff;">
+
+
+    <div class="container mb-4">
+        <div class="position-relative w-100 rounded-4 overflow-hidden shadow">
+            <img src="https://media.istockphoto.com/id/2218279720/es/foto/aprobaci%C3%B3n-de-facturas-digitales-y-concepto-de-automatizaci%C3%B3n-financiera-hombre-de-negocios.jpg?s=1024x1024&w=is&k=20&c=azY93dgI2mcW983owMsypuFTkUBSTvcSNT8YsfffTYs="
+                 class="img-fluid w-100" alt="Banner"
+                 style="height: 300px; object-fit: cover; object-position: center;">
+
+
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0,0,0,0.4);"></div>
+
+
+            <div class="position-absolute top-50 start-50 translate-middle text-white text-center">
+                <h2 class="fw-bold display-6" style="text-shadow: 0 0 10px rgba(0,0,0,0.7);">
+                    Gestión de Facturas
+                </h2>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container pb-5">
+
+        <div class="row justify-content-between align-items-center mb-4">
+            <div class="col-md-6">
+                <h4 class="fw-bold text-dark">
+                    <i class="fas fa-clipboard-list"></i> Facturas emitidas
+                </h4>
+            </div>
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <a href="@Url.Action("CrearFactura", "Factura")" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="fas fa-plus me-2"></i>Facturar
+                </a>
+            </div>
+        </div>
+
+
+        <div class="card border-0 shadow-lg rounded-4">
+            <div class="card-header bg-dark text-white fw-semibold fs-5 text-center">
+                <i class="fas fa-list me-2"></i>Facturas emitidas
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table id="TablaDatos"class="table table-hover table-bordered align-middle text-center mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Fecha de emición</th>
+                                <th>Monto (₡)</th>
+                                <th>Cliente</th>
+                                <th>Creado por</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="text-center"><a href="@Url.Action("VerFactura", "Factura", new { id = item.idFactura })">@item.idFactura.ToString("D5")</a></td>
+                                    <td>@item.fechaEmision</td>
+                                    <td>₡@(item.total?.ToString("N2") ?? "0.00")</td>
+                                    <td>@item.nombreCliente</td>
+                                    <td>@item.nombreEmpleado</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery (necesario para DataTables) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.js"></script>
+
+<script src="~/Templates/ConsultaProductos.js"></script>

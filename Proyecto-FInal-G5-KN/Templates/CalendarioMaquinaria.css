@@ -1,0 +1,65 @@
+﻿.calendar-container {
+    max-width: 2000px; /* Más ancho para hacerlo más grande */
+    margin: 0 auto;
+    padding: 15px;
+    background-color: #f8f9fa; /* gris claro */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#calendar {
+    max-width: 100%;
+    height: 900px; /* Altura mayor */
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.fc-header-toolbar {
+    background-color: #ffffff; 
+    border-radius: 10px 10px 0 0;
+    padding: 8px 15px;
+    color: white;
+}
+
+
+.fc-button {
+    background-color: #007bff;
+    border: none;
+    color: white;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+    .fc-button:hover,
+    .fc-button:focus {
+        background-color: #000000;
+        outline: none;
+    }
+
+
+.fc-toolbar-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #212529;
+    background-color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* Eventos con borde redondeado y sombra */
+.fc-event {
+    border-radius: 6px !important;
+    box-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+}
+
+    /* Diferenciar eventos correctivos y preventivos con colores */
+    .fc-event[data-tipo="Correctivo"] {
+        background-color: #dc3545 !important; /* rojo */
+        border-color: #b02a37 !important;
+    }
+
+    .fc-event[data-tipo="Preventivo"] {
+        background-color: #28a745 !important; /* verde */
+        border-color: #1e7e34 !important;
+    }

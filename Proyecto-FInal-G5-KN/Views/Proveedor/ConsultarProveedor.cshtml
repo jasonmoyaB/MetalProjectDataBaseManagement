@@ -1,0 +1,162 @@
+﻿@model List<Proyecto_FInal_G5_KN.Models.Proveedor>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+<div class="auth-wrapper d-flex flex-column align-items-center pt-4" style="background-color: #ffffff;">
+
+
+    <div class="container mb-4">
+        <div class="position-relative w-100 rounded-4 overflow-hidden shadow">
+            <img src="https://threedmetals.com/wp-content/uploads/2021/09/metals-industry-employee.jpg"
+                 class="img-fluid w-100" alt="Banner"
+                 style="height: 300px; object-fit: cover; object-position: center;">
+
+
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0,0,0,0.4);"></div>
+
+
+            <div class="position-absolute top-50 start-50 translate-middle text-white text-center">
+                <h2 class="fw-bold display-6" style="text-shadow: 0 0 10px rgba(0,0,0,0.7);">
+                    Gestión de Proveedores
+                </h2>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container pb-5">
+
+        <div class="row justify-content-between align-items-center mb-4">
+            <div class="col-md-6">
+                <h4 class="fw-bold text-dark">
+                    <i class="fas fa-clipboard-list"></i>Listado de Productos
+                </h4>
+            </div>
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <a href="@Url.Action("RegistrarProveedores", "Proveedor")" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="fas fa-plus me-2"></i>Registrar Proveedor
+                </a>
+            </div>
+        </div>
+
+
+        <div class="card border-0 shadow-lg rounded-4">
+            <div class="card-header bg-dark text-white fw-semibold fs-5 text-center">
+                <i class="fas fa-list me-2"></i>Proveedores Registrados
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table id="TablaDatosProveedores" class="table table-hover table-bordered align-middle text-center mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nombre Empresa</th>
+                                <th>Telefono</th>
+                                <th>Correo</th>
+                                <th>Acciones</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.nombreEmpresa</td>
+                                    <td>@item.celular</td>
+                                    <td>@item.correo</td>
+                                    <td>
+                                        <button class="btn btn-warning btn-sm me-1"
+                                                title="Editar"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#modalEditarProveedor"
+                                                data-id="@item.idProveedor"
+                                                data-nombre="@item.nombreEmpresa"
+                                                data-correo="@item.correo"
+                                                data-celular="@item.celular">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalEditarProveedor" tabindex="-1" aria-labelledby="modalEditarProveedorLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title fw-bold" id="modalEditarProveedorLabel">
+                    <i class="fas fa-edit me-2"></i>Editar Proveedor
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="post" action="@Url.Action("EditarProveedor", "Proveedor")">
+                <div class="modal-body p-4">
+                    <input type="hidden" id="idProveedor" name="idProveedor" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nombre Empresa</label>
+                        <input type="text" class="form-control" id="nombreEmpresa" name="nombreEmpresa" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Correo</label>
+                        <input type="email" class="form-control" id="correo" name="correo" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Celular</label>
+                        <input type="text" class="form-control" id="celular" name="celular" required />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save me-1"></i>Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Scritp para llenar los datos en el modal con los del proveedor que decidimos editar -->
+<script>
+    var modalEditar = document.getElementById('modalEditarProveedor');
+    modalEditar.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+
+        var id = button.getAttribute('data-id');
+        var nombre = button.getAttribute('data-nombre');
+        var correo = button.getAttribute('data-correo');
+        var celular = button.getAttribute('data-celular');
+
+        modalEditar.querySelector('#idProveedor').value = id;
+        modalEditar.querySelector('#nombreEmpresa').value = nombre;
+        modalEditar.querySelector('#correo').value = correo;
+        modalEditar.querySelector('#celular').value = celular;
+    });
+</script>
+
+
+<!-- jQuery (necesario para DataTables) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.js"></script>
+
+<script src="~/Templates/ConsultarProveedores.js"></script>

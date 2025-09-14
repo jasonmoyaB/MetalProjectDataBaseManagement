@@ -1,0 +1,100 @@
+﻿@model List<Proyecto_FInal_G5_KN.Models.Maquinarias>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+<div class="auth-wrapper d-flex flex-column align-items-center pt-4" style="background-color: #ffffff;">
+
+
+    <div class="container mb-4">
+        <div class="position-relative w-100 rounded-4 overflow-hidden shadow">
+            <img src="https://www.mastermover.com/hs-fs/hubfs/social-suggested-images/MT1500-electric-tug-heavy-plant-machinery-john-deere-brazil.jpg?width=1070&height=575&name=MT1500-electric-tug-heavy-plant-machinery-john-deere-brazil.jpg"
+                 class="img-fluid w-100" alt="Banner"
+                 style="height: 300px; object-fit: cover; object-position: center;">
+
+
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0,0,0,0.4);"></div>
+
+
+            <div class="position-absolute top-50 start-50 translate-middle text-white text-center">
+                <h2 class="fw-bold display-6" style="text-shadow: 0 0 10px rgba(0,0,0,0.7);">
+                    Gestión de Maquinaria
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    @*@section scripts {
+        <script src="~/Templates/DatatableMaquinaria.js"></script>
+    }*@
+    <div class="container pb-5">
+
+        <div class="row justify-content-between align-items-center mb-4">
+            <div class="col-md-6">
+                <h4 class="fw-bold text-dark">
+                    <i class="fas fa-clipboard-list"></i>Listado de maquinaria
+                </h4>
+            </div>
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <a href="@Url.Action("RegistrarMaquinaria", "Maquinaria")" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="fas fa-plus me-2"></i>Registrar Maquinaria
+                </a>
+            </div>
+        </div>
+
+
+        <div class="card border-0 shadow-lg rounded-4">
+            <div class="card-header bg-dark text-white fw-semibold fs-5 text-center">
+                <i class="fas fa-list me-2"></i>Maquinaria Registrada
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table id="TablaDatosMaquinaria" class="table table-hover table-bordered align-middle text-center mb-0">
+                        <thead class="table-dark">
+                            <tr>
+
+                                <th>Nombre</th>
+                                <th>Marca</th>
+                                @*<th>Estado</th>*@
+                                <th>Fecha de adquisicion</th>
+
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td>@item.nombre</td>
+                                    <td>@item.marca</td>
+                                    @*<td>@item.estado</td>*@
+                                    <td>@item.fechaAdquisicion</td>
+                                    <td>
+                                        <a href="@Url.Action("EditarMaquinaria", "Maquinaria", new { id = item.idMaquina })" class="btn btn-warning btn-sm me-1">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        @*<a href="@Url.Action("EliminarMaquinaria", "Maquinaria", new { id = item.idMaquina })" class="btn btn-danger btn-sm" title="Eliminar" onclick="return confirm('¿Seguro que quieres eliminar este producto?');">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>*@
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery (necesario para DataTables) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.bootstrap5.js"></script>
+<script src="~/Templates/ConsultaMaquinaria.js"></script>
